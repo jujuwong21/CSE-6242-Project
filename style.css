@@ -1,0 +1,314 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+h1 {
+    margin: 0 0 20px 0;
+}
+
+/* Top of page, tabs, etc. */ 
+.topOfPage {
+    background: linear-gradient(135deg, #2F4F4F 0%, #4682B4 100%);
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.tab {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tablinks {
+    background-color: #708090;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.tablinks:hover {
+    background-color: #5F9EA0;
+}
+
+.tablinks.active {
+    background-color: #FF6347;
+}
+
+.tabcontent {
+    padding: 20px;
+}
+
+/* General Dashboard components (containers, dropdowns, etc.) */
+
+.container {
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#dropdownBlockPredictive, #dropdownBlockHistorical {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-width: 400px;
+}
+
+.dropdown {
+    padding: 8px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+}
+
+/* Override multiselect-dropdown styles with noise color palette */
+.multiselect-dropdown {
+    border: 2px solid #708090 !important;
+    border-radius: 6px !important;
+    transition: all 0.3s ease;
+    width: 100% !important;
+}
+
+.multiselect-dropdown:hover {
+    border-color: #FF6347 !important;
+    box-shadow: 0 2px 8px rgba(255, 99, 71, 0.2) !important;
+}
+
+.multiselect-dropdown span.optext {
+    background: linear-gradient(135deg, #FF6347 0%, #FF4500 100%) !important;
+    color: white !important;
+    border-radius: 4px !important;
+    padding: 3px 8px !important;
+    font-size: 12px !important;
+}
+
+.multiselect-dropdown span.optext .optdel {
+    color: white !important;
+    font-weight: bold;
+}
+
+.multiselect-dropdown span.optext .optdel:hover {
+    color: #FFD700 !important;
+}
+
+.multiselect-dropdown span.placeholder {
+    color: #2F4F4F !important;
+    font-weight: 500;
+}
+
+.multiselect-dropdown-list-wrapper {
+    border: 2px solid #708090 !important;
+    border-radius: 6px !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+}
+
+.multiselect-dropdown-list div:hover {
+    background-color: #f8f9fa !important;
+}
+
+.multiselect-dropdown-list input[type="checkbox"] {
+    accent-color: #FF6347;
+}
+
+.multiselect-dropdown-search {
+    border: 1px solid #ddd !important;
+    border-radius: 4px !important;
+    padding: 8px !important;
+}
+
+.multiselect-dropdown-search:focus {
+    outline: none !important;
+    border-color: #FF6347 !important;
+}
+
+.multiselect-dropdown-all-selector {
+    border-bottom: 2px solid #e9ecef !important;
+}
+
+/* Styling for the choropleth (map) and stats widgets */
+.map-container {
+    flex: 2;
+    min-width: 0;
+    background: #cdcbcc !important;
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.stats-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+}
+
+.total-count-box {
+    background: linear-gradient(135deg, #FF4500 0%, #FF0000 100%);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.total-count-label {
+    color: white;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.total-count-number {
+    color: #FFD700;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.chart-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.chart-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 10px;
+    color: #2F4F4F;
+}
+
+.top-boards-container {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.top-boards-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #2F4F4F;
+}
+
+.board-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.board-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 8px;
+    background: linear-gradient(90deg, #f8f9fa 0%, #e9ecef 100%);
+    border-radius: 5px;
+    border-left: 4px solid #3498db;
+}
+
+.board-item:nth-child(1) { border-left-color: #FF0000; }
+.board-item:nth-child(2) { border-left-color: #FF4500; }
+.board-item:nth-child(3) { border-left-color: #FF8C00; }
+.board-item:nth-child(4) { border-left-color: #FFA500; }
+.board-item:nth-child(5) { border-left-color: #FFD700; }
+
+.board-name {
+    font-weight: 600;
+    color: #2F4F4F;
+}
+
+.board-count {
+    font-weight: bold;
+    color: #FF0000;
+    font-size: 18px;
+}
+
+.tooltip {
+    position: absolute;
+    background: white;
+    padding: 15px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    max-width: 300px;
+    z-index: 1000;
+}
+
+/* I didn't want to mess up the pie chart demo so these are pretty similar to the legend equivalents above */
+.tooltip-title{
+    margin: 5px 0;
+    font-size: 16px;
+    font-weight: bold;
+    align-items: center;  
+}
+
+.tooltip-info-general{
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.tooltip-item {
+    display: flex;
+    align-items: center;
+    margin: 5px 0;
+    font-size: 12px;
+}
+
+.tooltip-complaintType {
+    flex: 1;
+    color: #2F4F4F;
+}
+
+.tooltip-complaintTypeNum {
+    font-weight: bold;
+    color: #FF4500;
+}
+
+/* legend in Choropleth maps */
+.legendTitle{
+    font-size: 16px;
+    font-weight: bold;
+}
+.label{
+    font-size: 14px;
+}
+
+/* Historical tab components */
+.demo-controls {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 5px;
+}
+
+.demo-btn {
+    background: #FF6347;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-right: 10px;
+}
+
+.demo-btn:hover {
+    background: #FF4500;
+}
+
+
+.slider-container {
+    margin: 20px 0;
+}
+
+#sliderYears {
+    width: 300px;
+    margin: 0 10px;
+}

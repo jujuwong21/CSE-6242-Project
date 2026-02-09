@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>NYC Noise Complaints</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🗽</text></svg>">
+
+    <!--Styling has been moved to the style.css file!-->
+    <link rel="stylesheet" type="text/css" href="style.css">
+
+    <!-- D3 libraries --> 
+    <script type="text/javascript" src="D3-lib/d3.v5.min.js"></script>
+    <script type="text/javascript" src="D3-lib/d3-dsv.min.js"></script>
+    <script type="text/javascript" src="D3-lib/d3-tip.min.js"></script>
+    <script type="text/javascript" src="D3-lib/d3-legend.min.js"></script>
+    <script type="text/javascript" src="D3-lib/topojson.v2.min.js"></script>
+    <script type="text/javascript" src="D3-lib/d3-geo-projection.v2.min.js"></script>
+    <script type="text/javascript" src="D3-lib/d3-array.min.js"></script>
+    <script type="text/javascript" src="D3-lib/d3-scale.min.js"></script>
+
+    <!-- JS files created directly for project -->
+    <script type="text/javascript" src="JS/shared.js"></script>
+    <script type="text/javascript" src="JS/predictive_tab.js"></script>
+    <script type="text/javascript" src="JS/historical_tab.js"></script>
+    <script type="text/javascript" src="JS/text_loader.js"></script>
+    <script type="text/javascript" src="JS/multiselect-dropdown.js"></script>
+</head>
+
+<body>
+  <div class="topOfPage">
+    <h1>Noisy Data, Noisier Neighbors: Decoding Urban Noise in NYC's 311 Data</h1>
+    <h2>CSE 6242 Fall 2025 - Group 173</h2>
+    <div class="tab">
+      <button class="tablinks active" id="predictiveTab" onclick="openTab(event, 'predictiveTabContent')">Predictive Model</button>
+      <button class="tablinks" id="historicalTab" onclick="openTab(event, 'historicalTabContent')">Historical Data</button>
+    </div>
+  </div>
+
+  <div class="tabcontent" id="predictiveTabContent">
+    
+    <div id="model-details-text">
+        <p>Loading model overview...</p>
+    </div>
+
+    <h2>Predictions: Complaint Counts (by Month and Complaint Types)</h2>
+    
+    <div id="dropdownBlockPredictive">
+      <select class="dropdown" id="modelDropdown">
+        <option value="Base" selected>Baseline Model</option>
+        <option value="Event Permit">Event Permit Model</option>
+        <option value="Active Work Counts">Active Work Counts Model</option>
+        <option value="Average Linear Feet">Street Construction Size Model</option>
+        <option value="All Datasets">Ensemble Model</option>
+      </select>
+      <select multiple 
+              class="dropdown" 
+              id="monthDropdownPredictive"
+              multiselect-search="true"
+              multiselect-select-all="true"
+              multiselect-max-items="3"
+              placeholder="Select Months">
+        <option selected value="January">January</option>
+        <option value="February">February</option>
+        <option value="March">March</option>
+        <option value="April">April</option>
+        <option value="May">May</option>
+        <option value="June">June</option>
+        <option value="July">July</option>
+        <option value="August">August</option>
+        <option value="September">September</option>
+        <option value="October">October</option>
+        <option value="November">November</option>
+        <option value="December">December</option>
+      </select>
+      <select multiple 
+              class="dropdown" 
+              id="complaintTypeDropdownPredictive"
+              multiselect-search="true"
+              multiselect-select-all="true"
+              multiselect-max-items="3"
+              placeholder="Select Complaint Types">
+        <option selected value="Noise">General/Unspecified</option>
+        <option value="Noise - Commercial">Commercial</option>
+        <option value="Noise - Helicopter">Helicopter</option>
+        <option value="Noise - House of Worship">House of Worship</option>
+        <option value="Noise - Park">Park</option>
+        <option value="Noise - Residential">Residential</option>
+        <option value="Noise - Street/Sidewalk">Street/Sidewalk</option>
+        <option value="Noise - Vehicle">Vehicle</option>
+        <option value="Collection Truck Noise">Collection Truck</option>
+        </select>
+    </div>
+    <div class="container">
+      <div class="map-container" id="predictive-map-container">
+        <svg id="choropleth" width="100%" height="600"></svg>
+        <div id="info" style="display:none;"></div>
+      </div>
+      <div class="stats-container">
+        <div class="total-count-box">
+          <div class="total-count-label">Total Predicted Complaints<br>(based on current selections)</div>
+          <div class="total-count-number" id="totalCountPredictive">0</div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Monthly Trend for Complaints (Selected Types)</div>
+          <svg id="lineChartPredictive" width="100%" height="300"></svg>
+        </div>
+        <div class="top-boards-container" id="topBoardsContainerPredictive">
+          <div class="top-boards-title">Top 5 Community Boards</div>
+          <ul class="board-list" id="topBoardsPredictive"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="model-container">
+        <svg id="lineChartModels" width="100%" height="400"></svg>
+    </div>
+  </div>
+
+  <div class="tabcontent" id="historicalTabContent" style="display:none">
+    
+    <h2>Project Background</h2>
+    <div id="overview-text">
+        <p>Loading overview...</p>
+    </div>
+
+    <div class="demo-controls">
+      <strong>Learn More at:</strong>
+      <button class="demo-btn" onclick="window.open('https://portal.311.nyc.gov/', '_blank')">NYC 311 Portal</button>
+      <button class="demo-btn" onclick="window.open('https://opendata.cityofnewyork.us/', '_blank')">NYC Open Data</button>
+    </div>
+
+    <h2>Exploring Historical Noise Complaint Data</h2>
+    
+    <div id="dropdownBlockHistorical">
+      <div class="custom-multiselect" id="monthMultiselectHistorical" data-placeholder="Select Months"></div>
+      <select multiple 
+              class="dropdown"
+              id="monthDropdownHistorical"
+              multiselect-search="true"
+              multiselect-select-all="true"
+              multiselect-max-items="3"
+              placeholder="Select Months"
+              style="display:none;">
+        <option selected value="January">January</option>
+        <option value="February">February</option>
+        <option value="March">March</option>
+        <option value="April">April</option>
+        <option value="May">May</option>
+        <option value="June">June</option>
+        <option value="July">July</option>
+        <option value="August">August</option>
+        <option value="September">September</option>
+        <option value="October">October</option>
+        <option value="November">November</option>
+        <option value="December">December</option>
+      </select>
+      <div class="custom-multiselect" id="complaintTypeMultiselectHistorical" data-placeholder="Select Complaint Types"></div>
+      <select multiple 
+              class="dropdown"
+              id="complaintTypeDropdownHistorical"
+              multiselect-search="true"
+              multiselect-select-all="true"
+              multiselect-max-items="3"
+              placeholder="Select Complaint Types"
+              style="display:none;" >
+        <option selected value="Noise">General/Unspecified</option>
+        <option value="Noise - Commercial">Commercial</option>
+        <option value="Noise - Helicopter">Helicopter</option>
+        <option value="Noise - House of Worship">House of Worship</option>
+        <option value="Noise - Park">Park</option>
+        <option value="Noise - Residential">Residential</option>
+        <option value="Noise - Street/Sidewalk">Street/Sidewalk</option>
+        <option value="Noise - Vehicle">Vehicle</option>
+        <option value="Collection Truck Noise">Collection Truck</option>
+      </select>
+    </div>
+    <div class="slider-container">
+      <label for="sliderYears">Choose a year:</label><br />
+      2014<input type="range" id="sliderYears" name="testing" value="2014" min="2014" max="2024" step="1" list="stepList"/>2024
+      <span id="yearDisplay" style="margin-left: 10px; font-weight: bold;">2014</span>
+      <datalist id="stepList">
+        <option value="2014"></option>
+        <option value="2015"></option>
+        <option value="2016"></option>
+        <option value="2017"></option>
+        <option value="2018"></option>
+        <option value="2019"></option>
+        <option value="2020"></option>
+        <option value="2021"></option>
+        <option value="2022"></option>
+        <option value="2023"></option>
+        <option value="2024"></option>
+      </datalist>
+    </div>
+    <div class="container">
+      <div class="map-container" id="historical-map-container">
+        <svg id="historicalChoropleth" width="100%" height="600"></svg>
+        <div id="historicalInfo" style="display:none;"></div>
+
+      </div>
+      <div class="stats-container">
+        <div class="total-count-box">
+          <div class="total-count-label">Total Complaints for <span id="selectedYear">2014</span><br>(based on current selections)</div>
+          <div class="total-count-number" id="totalCountHistorical">0</div>
+        </div>
+        <div class="chart-container">
+          <div class="chart-title">Yearly Trend for Complaints (Selected Types and Months)</div>
+          <svg id="lineChartHistorical" width="100%" height="300"></svg>
+        </div>
+        <div class="top-boards-container" id="topBoardsContainerHistorical">
+          <div class="top-boards-title">Top 5 Community Boards</div>
+          <ul class="board-list" id="topBoardsHistorical"></ul>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; margin-top: 20px; color: #666; font-size: 14px;">
+      311 data as of 10/14/2025
+    </div>
+  </div>
+</body>
+</html>

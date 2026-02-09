@@ -1,0 +1,10 @@
+# Feel free to add more things here! These were just some files that I thought Git should ignore
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# mac-specific
+.DS_store
+
+# 311 dataset (too large to add to github)
+311_Service_Requests_Combined.csv
