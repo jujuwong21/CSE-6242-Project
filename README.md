@@ -1,7 +1,12 @@
 # Noisy Data, Noisier Neighbors: Decoding Urban Noise in NYC’s 311 Data
 
 6242 Group Project - Team 173
-Matt Benjamin, Christopher Cameron, Yude Chen, Juliette Wong
+
+Team Members: 
+- Matt Benjamin (mbenjamin42@gatech.edu)
+- Christopher Cameron (cscamero@gatech.edu)
+- Yude Chen (ychen683@gatech.edu)
+- Juliette Wong (jwong88@gatech.edu)
 
 ---
 
@@ -29,30 +34,11 @@ CODE folder
   - helpers.py: This python script is used in `NYC_Construction_Permit.ipynb` to provides utility functions for downloading, cleaning, and visualizing NYC street construction permit data. Required python packages are listed in `NYC_Construction_Permit.ipynb`	and no direct execution on this script is needed.
 - NYC311_EDA.ipynb
   - Description: This Jupyter notebook performs an exploratory data analysis (EDA) of NYC Open Data's 311 Service Requests dataset, specifically focusing on noise complaints from January 1, 2014 to December 31, 2024. The data snapshot was obtained on October 22, 2025.
-  - Installation: Standard python libraries that can be installed using `pip` or `Conda`, include
-		- requests
-		- matplotlib
-		- numpy
-		- pandas
-		- textwrap
-		- squarify 
-		- json
-    - tlviz
+  - Installation: Standard python libraries that can be installed using `pip` or `Conda`, include: requests, matplotlib, numpy, pandas, textwrap, squarify, json, tlviz
   - Execution: Ensure 311_Service_Requests_Combined.csv is in the same directory as the notebook, and execute cells sequentially from top to bottom. If this is the first time for you to execute the codes, you will need to call API and download the 311 data as described in section 1.
 - NYC_Construction_Permit.ipynb
   -  Description: This Jupyter notebook analyzes NYC street construction permit data from 2014-2024, focusing on assigning community district information and transforming permit records into monthly metrics for noise complaint modeling.
-  -  Installation: Standard python libraries that can be installed using `pip` or `Conda`, include
-		- requests
-		- matplotlib
-    - numpy
-		- pandas
-		- textwrap
-		- squarify 
-		- json
-		- geopandas
-		- shapely 
-		- os
-		- warnings
+  -  Installation: Standard python libraries that can be installed using `pip` or `Conda`, include: requests, matplotlib, numpy, pandas, textwrap, squarify, json, geopandas, shapely, os, warnings
   - Execution: Ensure below data is available to execute cells sequentially from top to bottom. If this is the first time for you to execute, the codes will download and process the csv files as needed.
 		- `data/WIP_street_construction_permits.csv`
 		- `data/WIP_street_construction_permits_with_cd.csv`
@@ -67,14 +53,7 @@ CODE folder
 		3. Download as CSV
     4. Create 'Year_Month' column based on Year and Month from 'start_date_time' column
 		5. Save to `data/event_permit_full_date_only.csv`
-	 - Standard python libraries that can be installed using `pip` or `Conda`, include
-		- pandas 
-		- numpy 
-		- scikit-learn 
-		- tensorly 
-		- matplotlib 
-		- statsmodels 
-		- darts
+	 - Standard python libraries that can be installed using `pip` or `Conda`, include: pandas, numpy, scikit-learn, tensorly, matplotlib, statsmodels, darts
    - Execution: Ensure event_permit_full_date_only.csv is in the data/directory. Open notebook in Jupyter/IDE and run all cells sequentially.
      - Optional: Uncomment save blocks (marked with comments) to export processed data as CSV files for archival/reuse.
      - Output files (if save blocks uncommented):
